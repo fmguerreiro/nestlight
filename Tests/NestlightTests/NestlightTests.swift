@@ -1,8 +1,8 @@
 import Foundation
 import XCTest
-@testable import RiceMenu
+@testable import Nestlight
 
-final class RiceMenuTests: XCTestCase {
+final class NestlightTests: XCTestCase {
     func testRootSearchFindsNestedCommandWithLiteralArguments() throws {
         let nodes = try commandNodes(from: Data(#"""
             [{"title":"Work","items":[

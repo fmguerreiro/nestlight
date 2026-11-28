@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "RiceMenu",
+    name: "Nestlight",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "rice-menu", targets: ["RiceMenu"])],
+    products: [.executable(name: "nestlight", targets: ["Nestlight"])],
     targets: [
-        .executableTarget(name: "RiceMenu"),
-        .testTarget(name: "RiceMenuTests", dependencies: ["RiceMenu"]),
+        .executableTarget(name: "Nestlight"),
+        .testTarget(name: "NestlightTests", dependencies: ["Nestlight"]),
     ]
 )

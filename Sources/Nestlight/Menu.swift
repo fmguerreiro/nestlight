@@ -19,7 +19,7 @@ final class Menu: ObservableObject {
     @Published var query = "" { didSet { refresh() } }
 
     var level: String { history.last ?? "" }
-    var title: String { byID[level]?.label ?? "Rice Menu" }
+    var title: String { byID[level]?.label ?? "Nestlight" }
 
     init(nodes: [Node], finish: @escaping (Node.Action?) -> Void) {
         self.nodes = nodes

@@ -180,7 +180,7 @@ func showMenu(_ menu: Menu, on screen: NSScreen) {
     let listLimit = min(323, top - available.minY - MenuCard.chrome)
     let panel = FloatingPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
                               backing: .buffered, defer: false)
-    panel.title = "Rice Menu"
+    panel.title = "Nestlight"
     panel.level = .floating
     panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .transient, .ignoresCycle]
     panel.isOpaque = false

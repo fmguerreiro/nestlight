@@ -1,19 +1,19 @@
 import AppKit
 
-let usage = "Usage: rice-menu [--config PATH]"
+let usage = "Usage: nestlight [--config PATH]"
 let arguments = Array(CommandLine.arguments.dropFirst())
 let files = FileManager.default
 let home = files.homeDirectoryForCurrentUser
 
 func fail(_ message: String, status: Int32 = 1) -> Never {
-    fputs("rice-menu: \(message)\n", stderr)
+    fputs("nestlight: \(message)\n", stderr)
     exit(status)
 }
 
 let config: URL
 switch arguments.count {
 case 0:
-    config = home.appendingPathComponent(".config/rice-menu/menu.json")
+    config = home.appendingPathComponent(".config/nestlight/menu.json")
 case 1 where arguments[0] == "--help" || arguments[0] == "-h":
     print(usage)
     exit(0)
@@ -23,12 +23,12 @@ default:
     fail(usage, status: 2)
 }
 
-let lock = open(files.temporaryDirectory.appendingPathComponent("rice-menu.lock").path,
+let lock = open(files.temporaryDirectory.appendingPathComponent("nestlight.lock").path,
                 O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, S_IRUSR | S_IWUSR)
-guard lock >= 0 else { perror("rice-menu lock"); exit(1) }
+guard lock >= 0 else { perror("nestlight lock"); exit(1) }
 if flock(lock, LOCK_EX | LOCK_NB) != 0 {
     if errno == EWOULDBLOCK { exit(0) }
-    perror("rice-menu lock")
+    perror("nestlight lock")
     exit(1)
 }
 

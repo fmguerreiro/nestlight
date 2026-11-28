@@ -58,18 +58,11 @@ struct MenuCard: View {
     static let rowHeight: CGFloat = 46
     static let gap: CGFloat = 4
     static let headerGap: CGFloat = 8
-    static let chrome = 2 * inset + headerHeight + headerGap
-
-    static func listHeight(_ count: Int, limit: CGFloat) -> CGFloat {
-        min(CGFloat(max(count, 1)) * (rowHeight + gap) - gap, limit)
-    }
-
-    let listLimit: CGFloat
 
     var body: some View {
         VStack(spacing: Self.headerGap) {
             searchBar
-            results.frame(height: Self.listHeight(menu.rows.count, limit: listLimit))
+            results
         }
         .padding(Self.inset)
         .foregroundStyle(palette.foreground)
@@ -177,8 +170,9 @@ func showMenu(_ menu: Menu, on screen: NSScreen) {
     let available = screen.visibleFrame.insetBy(dx: 12, dy: 12)
     let width = min(350, available.width)
     let top = available.maxY - 24
-    let listLimit = min(323, top - available.minY - MenuCard.chrome)
-    let panel = FloatingPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
+    let height = min(405, top - available.minY)
+    let frame = NSRect(x: available.midX - width / 2, y: top - height, width: width, height: height)
+    let panel = FloatingPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel],
                               backing: .buffered, defer: false)
     panel.title = "Nestlight"
     panel.level = .floating
@@ -187,13 +181,10 @@ func showMenu(_ menu: Menu, on screen: NSScreen) {
     panel.backgroundColor = .clear
     panel.hasShadow = true
     panel.delegate = panel
-    panel.contentView = NSHostingView(rootView: MenuCard(menu: menu, listLimit: listLimit))
+    let content = NSHostingView(rootView: MenuCard(menu: menu))
+    content.sizingOptions = []
+    panel.contentView = content
 
-    let resize = menu.$rows.sink { [weak panel] rows in
-        let height = MenuCard.chrome + MenuCard.listHeight(rows.count, limit: listLimit)
-        panel?.setFrame(NSRect(x: available.midX - width / 2, y: top - height,
-                               width: width, height: height), display: true)
-    }
     let monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .leftMouseDown]) { event in
         if event.type == .leftMouseDown {
             let resultsTop = panel.contentLayoutRect.maxY - MenuCard.inset - MenuCard.headerHeight - MenuCard.headerGap
@@ -214,5 +205,5 @@ func showMenu(_ menu: Menu, on screen: NSScreen) {
         return nil
     }
     panel.makeKeyAndOrderFront(nil)
-    withExtendedLifetime((panel, resize, monitor)) { NSApp.run() }
+    withExtendedLifetime((panel, monitor)) { NSApp.run() }
 }

@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Tools",
+    "items": [
+      {
+        "title": "Open Downloads",
+        "command": ["/usr/bin/open", "./Downloads"]
+      },
+      {
+        "title": "Open Swift documentation",
+        "command": ["/usr/bin/open", "https://www.swift.org/documentation/"],
+        "confirm": true
+      }
+    ]
+  }
+]

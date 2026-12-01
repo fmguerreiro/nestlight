@@ -2,6 +2,8 @@
 
 Nestlight is a native macOS launcher for installed apps and your own commands. Browse commands in folders, or type a name to find anything below the current folder. Inspired by [Omarchy](https://omarchy.org/).
 
+<img src="docs/preview.png" width="350" alt="Nestlight search panel showing the Apps and Tools folders">
+
 ## Build and run
 
 Requires macOS 14 or later and the Xcode Command Line Tools with Swift 5.9 or later. Run `xcode-select --install` if you don't have the tools.
